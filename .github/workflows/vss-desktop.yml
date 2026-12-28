@@ -3,6 +3,8 @@ on:
   push:
     branches: ['vss/windows-offline']
     paths: ['desktop/**', '.github/workflows/vss-desktop.yml']
+  pull_request:
+    paths: ['desktop/**', '.github/workflows/vss-desktop.yml']
   workflow_dispatch:
 permissions:
   contents: read
