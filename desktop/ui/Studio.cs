@@ -11,7 +11,7 @@ using System.Windows.Forms;
 
 [assembly: System.Reflection.AssemblyCompany("Long Ngo")]
 [assembly: System.Reflection.AssemblyProduct("VietSoundStudio")]
-[assembly: System.Reflection.AssemblyVersion("0.1.0.0")]
+[assembly: System.Reflection.AssemblyVersion("0.1.0.1")]
 
 sealed class Studio : Form {
     static readonly Color Ink = Color.FromArgb(23, 46, 54);
@@ -63,7 +63,7 @@ sealed class Studio : Form {
         AutoScaleMode = AutoScaleMode.Dpi;
         var badge = Caption(this,"VSS",24,18,62,42,14,Color.White,true);
         badge.BackColor=Teal; badge.TextAlign=ContentAlignment.MiddleCenter;
-        Caption(this,"VietSoundStudio",100,16,320,45,17,Ink,true);
+        Caption(this,"VietSoundStudio   ·   Beta 1",100,16,320,45,17,Ink,true);
         Caption(this,"●   Ngoại tuyến",821,17,155,43,10,Teal,true).Anchor=AnchorStyles.Top|AnchorStyles.Right;
         var side = new Panel { BackColor=Color.White, Bounds=new Rectangle(24,80,274,490),
             Anchor=AnchorStyles.Left | AnchorStyles.Top | AnchorStyles.Bottom };

@@ -24,5 +24,5 @@ $nsis = "${env:ProgramFiles(x86)}\NSIS\makensis.exe"
 if (!(Test-Path $nsis)) { $nsis = (Get-Command makensis.exe).Source }
 & $nsis /V2 /DAPPLOCAL "/DARCH=$Arch" setup.nsi
 if ($LASTEXITCODE) { throw 'Installer build failed' }
-$setup = (Resolve-Path "build\VSS-0.1.0-$Arch-QA.exe").Path
+$setup = (Resolve-Path "build\VSS-0.1.0-beta.1-$Arch-Setup.exe").Path
 Get-FileHash $setup -Algorithm SHA256 | Format-List

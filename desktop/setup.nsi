@@ -2,20 +2,20 @@ Unicode true
 !include "LogicLib.nsh"
 !include "WinVer.nsh"
 !define APP "VietSoundStudio"
-!define TITLE "VietSoundStudio Desktop ${ARCH} (QA)"
+!define TITLE "VietSoundStudio Desktop ${ARCH} (Beta 1)"
 !define UNKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\VietSoundStudio-${ARCH}"
 Name "${TITLE}"
-OutFile "build\VSS-0.1.0-${ARCH}-QA.exe"
+OutFile "build\VSS-0.1.0-beta.1-${ARCH}-Setup.exe"
 Icon "build\VSS.ico"
 UninstallIcon "build\VSS.ico"
 RequestExecutionLevel user
 ManifestDPIAware true
 InstallDir "$LOCALAPPDATA\Programs\VietSoundStudio-${ARCH}"
 SetCompressor zlib
-VIProductVersion 0.1.0.0
+VIProductVersion 0.1.0.1
 VIAddVersionKey "ProductName" "${TITLE}"
-VIAddVersionKey "FileDescription" "VietSoundStudio offline QA"
-VIAddVersionKey "FileVersion" "0.1.0"
+VIAddVersionKey "FileDescription" "VietSoundStudio offline Beta 1"
+VIAddVersionKey "FileVersion" "0.1.0-beta.1"
 VIAddVersionKey "LegalCopyright" "Copyright 2026 Long Ngo"
 Page license
 LicenseData "LICENSE"
@@ -66,7 +66,7 @@ Section "Studio"
   CreateShortcut "$SMPROGRAMS\${TITLE}.lnk" "$INSTDIR\VietSoundStudio.exe"
   WriteRegStr HKCU "${UNKEY}" "DisplayName" "${TITLE}"
   WriteRegStr HKCU "${UNKEY}" "Publisher" "Long Ngo"
-  WriteRegStr HKCU "${UNKEY}" "DisplayVersion" "0.1.0"
+  WriteRegStr HKCU "${UNKEY}" "DisplayVersion" "0.1.0-beta.1"
   WriteRegStr HKCU "${UNKEY}" "DisplayIcon" "$INSTDIR\VietSoundStudio.exe"
   WriteRegStr HKCU "${UNKEY}" "UninstallString" '"$INSTDIR\Uninstall.exe"'
 SectionEnd
