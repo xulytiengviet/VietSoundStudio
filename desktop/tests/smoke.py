@@ -29,7 +29,16 @@ def run(rate, cancel=False, line=text):
 
 assert run(0.5)[0] == run(float('nan'))[0] == run(1, line=b' . ')[0] == 1
 assert run(1, line=b'@')[0] == 1
-assert render(b'missing', text, 1, sink()) == 1
+assert render(b'missing', text, 1, sink(lambda *_: 1)) == 4
+assert run(1, line=b'a'*100001)[0] == 1
+# Plan a full 6,000-character input without waiting for the entire narration.
+parts = []
+@sink
+def first(data, count, index, total):
+    parts.append((index, total))
+    return 0
+assert render(directory, ('xin chào. ' * 600).replace('.', ' .').encode(), 1, first) == 2
+assert parts == [(0, 600)]
 assert run(1, True)[::2] == (2, [(0, 2), (1, 2)])
 lengths = []
 for rate in (0.75, 1, 1.4):

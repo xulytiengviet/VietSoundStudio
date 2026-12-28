@@ -1,6 +1,5 @@
 Unicode true
 !include "LogicLib.nsh"
-!include "x64.nsh"
 !include "WinVer.nsh"
 !define APP "VietSoundStudio"
 !define TITLE "VietSoundStudio Desktop ${ARCH} (QA)"
@@ -30,7 +29,8 @@ Function .onInit
     Abort
   ${EndIf}
 !if "${ARCH}" == "x64"
-  ${IfNot} ${RunningX64}
+  ReadEnvStr $1 "ProgramW6432"
+  ${If} $1 == ""
     MessageBox MB_OK "Choose the x86 version for 32-bit Windows." /SD IDOK
     Abort
   ${EndIf}

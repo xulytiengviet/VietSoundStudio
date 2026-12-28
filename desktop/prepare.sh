@@ -11,6 +11,7 @@ inc=build/ort/build/native/include
 lib=build/ort/runtimes/linux-x64/native
 ln -sf libonnxruntime.so "$lib/libonnxruntime.so.1"
 mkdir -p build/check
-cp build/assets/vi.* build/check/
-g++ -O2 -std=c++17 -Wall -Wextra -Werror -shared -fPIC -isystem "$inc" native/vss.cpp -L"$lib" -lonnxruntime -o build/check/libvss.so
+for f in build/assets/vi.*; do cp "$f" build/check/tmp && mv build/check/tmp "build/check/$(basename "$f")"; done
+g++ -O2 -std=c++17 -Wall -Wextra -Werror -shared -fPIC -isystem "$inc" native/vss.cpp -L"$lib" -lonnxruntime -o build/check/libvss.tmp
+mv build/check/libvss.tmp build/check/libvss.so
 LD_LIBRARY_PATH="$PWD/$lib" python tests/smoke.py build/check

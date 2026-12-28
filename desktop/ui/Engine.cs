@@ -78,6 +78,7 @@ internal static class Engine {
         Directory.CreateDirectory(folder);
         var path = Path.Combine(folder, "vss-" + Guid.NewGuid().ToString("N") + ".wav");
         if (Prepare("Việt 20!") != "việt hai không !") return 11;
+        if (Prepare("Vie\u0323\u0302t") != "việt") return 17;
         using (var c = new CancellationTokenSource()) {
             try {
                 Render("Một. Hai.", path, 1, c.Token, (i,n) => c.Cancel());

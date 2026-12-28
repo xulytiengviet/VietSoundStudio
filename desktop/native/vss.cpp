@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: MIT
 #include <algorithm>
-#include <array>
 #include <cmath>
 #include <cstdint>
 #include <filesystem>
@@ -111,6 +110,7 @@ class Voice {
     Ort::MemoryInfo mem{Ort::MemoryInfo::CreateCpu(OrtArenaAllocator, OrtMemTypeDefault)};
 public:
     explicit Voice(const fs::path& model) {
+        env.DisableTelemetryEvents();
         Ort::SessionOptions opt;
         opt.SetIntraOpNumThreads(2);
         opt.SetInterOpNumThreads(1);
