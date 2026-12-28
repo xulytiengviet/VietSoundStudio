@@ -18,6 +18,8 @@ if (!$crt) { throw 'Missing app-local C++ redistributable' }
 $files = @('msvcp140.dll','msvcp140_1.dll','vcruntime140.dll')
 if ($Arch -eq 'x64') { $files += 'vcruntime140_1.dll' }
 foreach ($file in $files) { Copy-Item (Join-Path $crt.FullName $file) $out }
+Get-ChildItem $out | Select-Object Name,Length | Format-Table
+if (!(Test-Path "$out\VietSoundStudio.exe")) { throw 'WinForms output missing' }
 $nsis = "${env:ProgramFiles(x86)}\NSIS\makensis.exe"
 if (!(Test-Path $nsis)) { $nsis = (Get-Command makensis.exe).Source }
 & $nsis /V2 /DAPPLOCAL "/DARCH=$Arch" setup.nsi

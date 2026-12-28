@@ -9,6 +9,15 @@ function Invoke-Checked([string]$Path, [string]$Arguments) {
   $proc = Start-Process -FilePath $Path -ArgumentList $Arguments -Wait -PassThru
   if ($proc.ExitCode -ne 0) { throw "$Path returned $($proc.ExitCode)" }
 }
+$mp = Get-MpComputerStatus -ErrorAction SilentlyContinue
+if ($mp -and $mp.AntivirusEnabled -and $mp.RealTimeProtectionEnabled -and !$mp.DefenderSignaturesOutOfDate) {
+  $start = Get-Date
+  Start-MpScan -ScanType CustomScan -ScanPath $setup
+  if (Get-MpThreatDetection | Where-Object { $_.InitialDetectionTime -ge $start }) { throw 'Defender detection' }
+  Write-Host "QA installer scan finished, Defender signatures $($mp.AntivirusSignatureVersion)"
+} else {
+  Write-Warning 'Defender unavailable or signatures outdated. No antivirus clearance.'
+}
 Invoke-Checked $setup '/S'
 try {
   $exe = "$folder\VietSoundStudio.exe"
