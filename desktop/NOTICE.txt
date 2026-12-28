@@ -1,0 +1,10 @@
+VietSoundStudio Desktop • Long Ngo • MIT for original desktop code only.
+ONNX Runtime 1.20.1 © Microsoft Corporation. See ORT-LICENSE and ORT-ThirdPartyNotices.txt.
+Voice: Michael Hansen / rhasspy, Piper vi_VN-vais1000-medium v1.0.0,
+fine-tuned from the lessac model. Convolution weights converted to INT8 by Long Ngo.
+https://huggingface.co/rhasspy/piper-voices/tree/v1.0.0/vi/vi_VN/vais1000/medium
+VAIS-1000 Vietnamese Speech Synthesis Corpus, CC BY 4.0 per model card.
+https://ieee-dataport.org/documents/vais-1000-vietnamese-speech-synthesis-corpus
+https://creativecommons.org/licenses/by/4.0/
+Pronunciations generated using eSpeak NG during build. No eSpeak binary included.
+Microsoft Visual C++ runtime files, when included, remain under Microsoft's terms.

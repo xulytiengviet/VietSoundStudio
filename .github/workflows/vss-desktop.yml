@@ -1,0 +1,54 @@
+name: VSS desktop QA
+on:
+  push:
+    branches: ['vss/windows-offline']
+    paths: ['desktop/**', '.github/workflows/vss-desktop.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - working-directory: desktop
+        run: |
+          python -m pip install --only-binary=:all: --require-hashes -r tools/requirements.txt
+          bash prepare.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vss-build-inputs
+          retention-days: 1
+          path: |
+            desktop/build/assets/
+            desktop/build/VSS.ico
+            desktop/build/ort/build/native/include/
+            desktop/build/ort/runtimes/win-*/native/
+  windows:
+    needs: prepare
+    runs-on: windows-2022
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [x64, x86]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: vss-build-inputs
+          path: desktop/build
+      - name: Compile desktop and package QA setup
+        shell: pwsh
+        run: ./desktop/build-windows.ps1 -Arch ${{ matrix.arch }}
+      - name: Test installer, actual Vietnamese WAV, UI and removal
+        shell: pwsh
+        run: ./desktop/tests/windows.ps1 -Arch ${{ matrix.arch }}
