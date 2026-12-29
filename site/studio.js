@@ -149,3 +149,29 @@ $('#file-input').onchange = async e => {
     result.textContent = 'Trình duyệt không thể kiểm tra tệp. Hãy đối chiếu thủ công với SHA256SUMS.txt.';
   } finally { input.disabled = false; input.value = ''; }
 };
+
+// Use the image URL as the fallback on browsers without native dialogs.
+const viewer = $('#viewer'), viewport = $('#full-preview'), zoom = $('#scale-image');
+if (typeof viewer.showModal === 'function') {
+  const screenshot = viewport.querySelector('img');
+  function setScale(enlarged, x=.5, y=.5) {
+    viewport.classList.toggle('enlarged', enlarged);
+    zoom.textContent = enlarged ? 'Vừa màn hình' : 'Phóng to';
+    viewport.scrollLeft = screenshot.clientWidth * x - viewport.clientWidth/2;
+    viewport.scrollTop = screenshot.clientHeight * y - viewport.clientHeight/2;
+  }
+  for (const link of [$('#preview-link'), $('#expand-link')]) {
+    link.addEventListener('click', e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      screenshot.src = link.href;
+      viewer.showModal();
+      setScale(innerWidth < 740, 0, 0);
+    });
+  }
+  zoom.onclick = () => setScale(!viewport.classList.contains('enlarged'));
+  screenshot.onclick = e => setScale(!viewport.classList.contains('enlarged'),
+    e.offsetX / screenshot.clientWidth, e.offsetY / screenshot.clientHeight);
+  $('.close-viewer').onclick = () => viewer.close();
+  viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+}

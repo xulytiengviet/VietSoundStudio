@@ -6,6 +6,8 @@
   <meta name="theme-color" content="#ffffff">
   <title>VietSoundStudio — Giọng đọc tiếng Việt ngoại tuyến cho Windows</title>
   <meta name="description" content="Nghe thử và tải VietSoundStudio cho Windows x64 và x86. Chuyển văn bản tiếng Việt thành WAV trên CPU. Hướng dẫn cài đặt, kiểm tra tệp và sử dụng.">
+  <meta property="og:image" content="https://xulytiengviet.github.io/VietSoundStudio/site/vss-beta-1.webp">
+  <meta property="og:image:alt" content="Minh họa giao diện VietSoundStudio Beta 1 trên Windows">
   <link rel="canonical" href="https://xulytiengviet.github.io/VietSoundStudio/">
   <link rel="icon" href="site/vss.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="site/fonts/be-700.woff2" crossorigin>
@@ -30,6 +32,7 @@
   <symbol id="file" viewBox="0 0 24 24"><path d="M5 3a1 1 0 0 1 1-1h8l5 5v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1Zm9-1v6h5M9 13v2m3-4v6m3-4v2"/></symbol>
   <symbol id="bars" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
   <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
   <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.3"/></symbol>
 </svg>
 <a href="#main" class="skip">Đến nội dung chính</a>
@@ -39,6 +42,7 @@
     <button class="menu" aria-label="Mở trình đơn" aria-expanded="false" aria-controls="nav"><svg><use href="#bars"/></svg></button>
     <nav id="nav" aria-label="Điều hướng chính">
       <a href="#tong-quan" aria-current="location">Tổng quan</a>
+      <a href="#giao-dien">Giao diện</a>
       <a href="#cai-dat">Cài đặt</a>
       <a href="#cach-dung">Cách dùng</a>
       <a href="#hoi-dap">Hỏi đáp</a>
@@ -115,6 +119,32 @@
       <article><span class="tile"><svg><use href="#file"/></svg></span><div><h2>Xuất tệp WAV</h2><p>Âm thanh mono 16 bit, 22.050 Hz. Đọc đến 6.000 ký tự mỗi lần.</p></div></article>
     </div>
   </section>
+  <section class="showcase pad" id="giao-dien" aria-labelledby="preview-title">
+    <div class="wrap">
+      <div class="kicker">Giao diện</div>
+      <h2 class="title" id="preview-title">VietSoundStudio trên Windows</h2>
+      <p>Soạn nội dung, chỉnh tốc độ và nghe thử trước khi xuất WAV.</p>
+      <figure class="window">
+        <a href="site/vss-beta-1.webp" id="preview-link" aria-label="Phóng to ảnh giao diện VietSoundStudio" aria-haspopup="dialog">
+          <img src="site/vss-beta-1.webp" width="1672" height="941" decoding="async" alt="VietSoundStudio Beta 1 với giọng Việt, tốc độ và lịch sử WAV bên trái. Bên phải có ô soạn nội dung, nút Nghe thử, Dừng và Xuất WAV.">
+        </a>
+        <figcaption>
+          <span>VSS Beta 1 · Ảnh minh họa</span>
+          <a href="site/vss-beta-1.webp" id="expand-link" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#expand"/></svg>Phóng to</a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-header">
+      <strong id="viewer-title">VSS Beta 1</strong>
+      <button type="button" id="scale-image" aria-controls="full-preview">Phóng to</button>
+      <button type="button" class="close-viewer" aria-label="Đóng ảnh" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div id="full-preview" tabindex="0" role="region" aria-label="Ảnh giao diện có thể cuộn khi phóng to">
+      <img width="1672" height="941" alt="Ảnh minh họa VietSoundStudio trên Windows với câu đọc mẫu 69 ký tự, giọng VAIS1000 và tốc độ 1,00.">
+    </div>
+  </dialog>
   <section class="instructions pad" id="cai-dat">
     <div class="wrap">
       <div class="kicker">Cài đặt</div>
