@@ -1,6 +1,6 @@
 # VietSoundStudio Desktop 0.1.0
 
-**Bản kiểm thử nội bộ cho Windows x64 và x86. Chưa phát hành bộ cài.** Xem [kết quả kiểm tra](QA.md) và [nghe mẫu tiếng Việt](tests/vi.wav).
+**[Tải Beta 1 chưa ký cho Windows x64 và x86](https://github.com/xulytiengviet/VietSoundStudio/releases/tag/vss-0.1.0-beta.1)** · [Hướng dẫn cài đặt và giới hạn](BETA.md). Xem [kết quả kiểm tra](QA.md) và [nghe mẫu tiếng Việt](tests/vi.wav).
 
 VSS chuyển văn bản tiếng Việt thành WAV ngay trên CPU. Mô hình VAIS1000 và bảng phát âm nằm trong gói cài. Khi sử dụng, ứng dụng không cần tài khoản, API, trình duyệt, Python hoặc Node.js. Máy đích cần Windows 10 có .NET Framework 4.8 trở lên hoặc Windows 11. Mục tiêu của x86 là Windows 10 32 bit và chế độ WOW64 trên Windows 64 bit.
 
@@ -25,7 +25,7 @@ Có một giọng Việt, chưa hỗ trợ tiếng Anh, nhân bản giọng ho�
 
 Dữ liệu INT8 được giải lượng tử để tính toán. Mức tiết kiệm dung lượng trên đĩa không dự báo mức tiết kiệm RAM hay thời gian chạy. Bảng âm tiết được dựng bằng quy tắc, không phải từ điển các từ có nghĩa.
 
-## Dựng bản QA
+## Dựng và kiểm tra bản Beta
 
 Dùng quy trình [VSS desktop QA](../.github/workflows/vss-desktop.yml) hoặc thực hiện hai giai đoạn dưới đây. Khâu dựng cần mạng để tải các đầu vào đã khóa phiên bản. Không chạy tệp trong thư mục build khi đang dựng lại.
 
@@ -45,7 +45,7 @@ pwsh -File ./build-windows.ps1 -Arch x64
 pwsh -File ./build-windows.ps1 -Arch x86
 ```
 
-Trên máy kiểm thử sạch, chạy tests/windows.ps1 với tham số -Arch tương ứng để kiểm tra cài đặt, WAV thật, khởi động cửa sổ và gỡ cài đặt. Kiểm tra thủ công trên Windows 32 bit riêng vì môi trường Windows CI chạy hệ điều hành 64 bit.
+Trong GitHub Actions, tác vụ signatures cập nhật cơ sở dữ liệu qua FreshClam. Trên Windows, tests/scan.ps1 kiểm tra gói và quét virus trước khi tests/windows.ps1 thử cài đặt, tạo WAV, khởi động cửa sổ và gỡ cài đặt. Mỗi bước yêu cầu thư mục RUNNER_TEMP riêng như trong quy trình CI. Chỉ chạy thử trên máy ảo sạch. Kiểm tra thủ công trên Windows 32 bit riêng vì môi trường Windows CI chạy hệ điều hành 64 bit.
 
 ## Quyền sử dụng
 

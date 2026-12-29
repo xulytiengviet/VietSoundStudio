@@ -1,11 +1,15 @@
 name: VSS desktop QA
 on:
-  push:
-    branches: ['vss/windows-offline']
-    paths: ['desktop/**', '.github/workflows/vss-desktop.yml']
   pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, closed]
     paths: ['desktop/**', '.github/workflows/vss-desktop.yml']
   workflow_dispatch:
+    inputs:
+      publish_beta:
+        description: Publish the unsigned Beta 1 for main after both scans and tests
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -85,3 +89,32 @@ jobs:
           path: |
             desktop/build/VSS-0.1.0-beta.1-${{ matrix.arch }}-Setup.exe
             desktop/build/scan-${{ matrix.arch }}.txt
+
+  publish:
+    needs: windows
+    if: >-
+      github.repository == 'xulytiengviet/VietSoundStudio' &&
+      github.ref == 'refs/heads/main' &&
+      ((github.event_name == 'pull_request' && github.event.action == 'closed' &&
+        github.event.number == 1 && github.event.pull_request.merged == true &&
+        github.event.pull_request.head.repo.full_name == github.repository &&
+        github.event.pull_request.head.ref == 'vss/windows-offline') ||
+       (github.event_name == 'workflow_dispatch' && inputs.publish_beta == true))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency: vss-beta-1-publish
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: verified-*
+          merge-multiple: true
+          path: verified
+      - name: Publish the tested files and verify all public downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash desktop/tools/publish.sh

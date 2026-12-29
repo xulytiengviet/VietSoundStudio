@@ -1,8 +1,12 @@
-# Biên bản kiểm tra VSS Desktop ngày 28/12/2026
+# VSS Desktop · Kiểm tra Beta 1
 
-**Chưa đủ điều kiện phát hành.** Không có bộ cài chính thức từ đợt kiểm tra này. Không tắt tường lửa, Defender, SmartScreen hay Safe Browsing.
+**Beta công khai chưa ký.** [Trang phát hành](https://github.com/xulytiengviet/VietSoundStudio/releases/tag/vss-0.1.0-beta.1) cung cấp SHA-256 và báo cáo của đúng hai tệp tải xuống. Không tắt tường lửa, Defender, SmartScreen hay Safe Browsing.
 
-## Bằng chứng đã thu thập
+[Lần kiểm thử Windows trước khi hợp nhất](https://github.com/xulytiengviet/VietSoundStudio/actions/runs/52206259389) dùng ClamAV 1.5.5, dữ liệu số 28223. Kết quả không phát hiện mã độc trong 15 tệp x64 và 14 tệp x86, tính cả bộ cài. Hai bản qua kiểm thử cài, hủy, xuất WAV với quy tắc chặn kết nối đi, mở cửa sổ và gỡ trên Windows Server 2022. Defender chưa sẵn sàng hoặc dữ liệu cũ ở cả hai máy. Chưa xác nhận trên Windows 32 bit thực.
+
+Sau khi hợp nhất, CI dựng và kiểm tra lại. Chỉ công bố khi cả hai kiến trúc qua kiểm thử và quét ClamAV, sau đó tải lại qua HTTPS để so khớp. Quét virus không bảo đảm an toàn tuyệt đối.
+
+## Đợt thử cục bộ trước Beta · 28/12/2026
 
 Trên Linux x86-64, đã tạo môi trường Python 3.12 sạch theo tệp khóa, kiểm tra SHA-256 của ba đầu vào chính và dùng ONNX checker kiểm tra đồ thị sau chuyển đổi. Mô hình Piper vi_VN-vais1000-medium v1.0.0 giảm từ 63.201.294 byte xuống 16.751.795 byte (73,49%). Có 132 bộ trọng số Conv và ConvTranspose được lượng tử hóa INT8. Bảng phát âm có 35.525 mục sinh theo quy tắc.
 
@@ -24,7 +28,7 @@ Một lần chạy Mono đã gặp SIGSEGV trong lúc dựng lại cùng thư m�
 
 Các mã băm chỉ nhận diện hai gói nội bộ ở trên. Dựng lại bằng MSVC hoặc ký số sẽ tạo mã băm khác.
 
-## Trước khi mở tải
+## Các hạng mục còn lại cho bản ổn định
 
 - [ ] Kiểm tra giấy phép mô hình, thư viện và quyền phân phối. Rà soát thông báo an toàn của các phiên bản phụ thuộc và lập danh mục thành phần thực tế.
 - [ ] Chạy trên Windows 10 x86, Windows x64 và WOW64. Kiểm tra DPI, bàn phím, phát âm, hủy, hết dung lượng, mất điện, cài đè và bảo toàn WAV sau gỡ. Xác minh chạy khi ngắt mạng từ lần mở đầu tiên và theo dõi kết nối.
@@ -32,4 +36,4 @@ Các mã băm chỉ nhận diện hai gói nội bộ ở trên. Dựng lại b�
 - [ ] Trên máy QA có Defender hoạt động, chạy tests/check-release.ps1 với -Setup, -Payload và -PublisherThumbprint. Đối chiếu thư mục đầu vào với nội dung giải nén từ đúng tệp phát hành. Lưu báo cáo, phiên bản cơ sở dữ liệu và SHA-256 sau ký.
 - [ ] Kiểm tra tải tệp đã ký qua HTTPS bằng Chrome, kiểm tra SmartScreen với tùy chọn bảo vệ mặc định. Nếu có cảnh báo, tạm dừng phát hành và xử lý nguyên nhân hoặc yêu cầu nhà cung cấp xem xét báo nhầm.
 
-Không có bước tự động phát hành trong CI. Các kiểm tra trên chỉ có giá trị cho đúng phiên bản, thời điểm và máy thử.
+Bản ổn định chưa được phát hành. Các kiểm tra trên chỉ có giá trị cho đúng phiên bản, thời điểm và máy thử.
