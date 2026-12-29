@@ -1,3 +1,13 @@
+# VietSoundStudio · Long Ngo
+
+**[Tải Beta 1 cho Windows x64 và x86](https://github.com/xulytiengviet/VietSoundStudio/releases/tag/vss-0.1.0-beta.1)** · [Hướng dẫn và giới hạn](desktop/BETA.md) · [Nghe mẫu](desktop/tests/vi.wav) · [Mã VSS](desktop/README.md)
+
+Chuyển tiếng Việt thành WAV ngay trên CPU. Bộ cài có sẵn giọng Việt INT8, không yêu cầu tài khoản hay API. Bản Beta chưa ký Authenticode. Đọc báo cáo ClamAV và đối chiếu SHA-256 trên trang phát hành. Nếu Windows hoặc Chrome cảnh báo, dừng cài đặt và giữ nguyên các tính năng bảo vệ.
+
+Mã VSS mới trong thư mục desktop có [giấy phép MIT](desktop/LICENSE). Tài liệu và liên kết bên dưới thuộc dự án gốc Soft Việt Digital và áp dụng [điều khoản riêng](LICENSE).
+
+---
+
 # Soft Việt Studio 2.5.3
 
 **Soft Việt Digital · Giải pháp số và chuyển đổi số cho doanh nghiệp.**
