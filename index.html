@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>VietSoundStudio — Giọng đọc tiếng Việt ngoại tuyến cho Windows</title>
+  <meta name="description" content="Nghe thử và tải VietSoundStudio cho Windows x64 và x86. Chuyển văn bản tiếng Việt thành WAV trên CPU. Hướng dẫn cài đặt, kiểm tra tệp và sử dụng.">
+  <link rel="canonical" href="https://xulytiengviet.github.io/VietSoundStudio/">
+  <link rel="icon" href="site/vss.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="site/fonts/be-700.woff2" crossorigin>
+  <link rel="stylesheet" href="site/studio.css">
+  <script src="site/studio.js" defer></script>
+  <noscript><style>#choose,.menu,.pick,.check>div>p:first-child{display:none}.primary{border-radius:12px}</style></noscript>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.8-.25.8-.56v-2.16c-3.26.7-3.95-1.39-3.95-1.39-.53-1.36-1.3-1.72-1.3-1.72-1.07-.73.08-.72.08-.72 1.18.09 1.8 1.22 1.8 1.22 1.04 1.8 2.74 1.28 3.42.98.11-.76.41-1.28.75-1.57-2.61-.3-5.35-1.3-5.35-5.8 0-1.28.46-2.33 1.21-3.15-.12-.29-.52-1.49.12-3.1 0 0 .98-.32 3.22 1.2a11.4 11.4 0 0 1 5.86 0c2.24-1.52 3.22-1.2 3.22-1.2.64 1.61.24 2.81.12 3.1a4.55 4.55 0 0 1 1.21 3.15c0 4.51-2.75 5.5-5.36 5.79.42.36.79 1.07.79 2.16v3.21c0 .31.21.68.81.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+  <symbol id="win" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 2h9v9H2zm11 0h9v9h-9zM2 13h9v9H2zm11 0h9v9h-9z"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2.4-10-1.4v14c4-1 7-.6 10 1.4 3-2 6-2.4 10-1.4v-14C18 3.6 15 4 12 6Zm0 0v14"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="voice" viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4"/></symbol>
+  <symbol id="speaker" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5zM15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z" fill="currentColor" stroke-width="2.5"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4.5"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2c3.3 2.2 6.1 3 9 3.5v6.2c0 4.4-3.6 8.2-9 10.3-5.4-2.1-9-5.9-9-10.3V5.5C6 5 9 4 12 2Z"/><path d="m8.5 11.9 2.5 2.5 4.7-5"/></symbol>
+  <symbol id="chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M5 3a1 1 0 0 1 1-1h8l5 5v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1Zm9-1v6h5M9 13v2m3-4v6m3-4v2"/></symbol>
+  <symbol id="bars" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.3"/></symbol>
+</svg>
+<a href="#main" class="skip">Đến nội dung chính</a>
+<header>
+  <div class="wrap head">
+    <a class="brand" href="#tong-quan"><img src="site/vss.svg" width="39" height="39" alt=""><span>VietSound<span>Studio</span></span></a>
+    <button class="menu" aria-label="Mở trình đơn" aria-expanded="false" aria-controls="nav"><svg><use href="#bars"/></svg></button>
+    <nav id="nav" aria-label="Điều hướng chính">
+      <a href="#tong-quan" aria-current="location">Tổng quan</a>
+      <a href="#cai-dat">Cài đặt</a>
+      <a href="#cach-dung">Cách dùng</a>
+      <a href="#hoi-dap">Hỏi đáp</a>
+    </nav>
+    <a aria-label="Mã nguồn trên GitHub" class="github" href="https://github.com/xulytiengviet/VietSoundStudio"><svg><use href="#git"/></svg>GitHub<svg><use href="#external"/></svg></a>
+  </div>
+</header>
+<main id="main">
+  <section id="tong-quan" class="hero">
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 1000 600" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="ribbon"><stop stop-color="#a6ddff" stop-opacity="0"/><stop offset=".25" stop-color="#519eff"/><stop offset=".57" stop-color="#125bfa"/><stop offset=".86" stop-color="#2069ff"/><stop offset="1" stop-color="#71caff"/></linearGradient>
+        </defs>
+        <g id="lines" fill="none" stroke="url(#ribbon)"></g>
+      </svg>
+    </div>
+    <div class="wrap top">
+      <div class="pitch">
+        <div class="version"><span></span>VietSoundStudio 0.1.0 <b>Beta 1</b></div>
+        <h1>Giọng đọc Việt<br><em>ngay trên máy.</em></h1>
+        <p>Chuyển văn bản tiếng Việt thành tệp WAV trên Windows. Dùng ngoại tuyến, không cần tài khoản hay GPU.</p>
+        <div class="actions">
+          <div class="split">
+            <a class="primary" id="download-main" aria-label="Tải VietSoundStudio cho Windows x64" href="https://github.com/xulytiengviet/VietSoundStudio/releases/download/vss-0.1.0-beta.1/VSS-0.1.0-beta.1-x64-Setup.exe"><svg><use href="#win"/></svg><span>Tải <span class="os-name">cho Windows</span><span class="os-short">bản</span> x64</span></a>
+            <button id="choose" aria-controls="versions" aria-expanded="false" aria-label="Chọn phiên bản Windows"><svg><use href="#down"/></svg></button>
+            <div class="options" id="versions" hidden>
+              <a href="https://github.com/xulytiengviet/VietSoundStudio/releases/download/vss-0.1.0-beta.1/VSS-0.1.0-beta.1-x64-Setup.exe"><strong>Windows x64</strong>19,54 MB</a>
+              <a href="https://github.com/xulytiengviet/VietSoundStudio/releases/download/vss-0.1.0-beta.1/VSS-0.1.0-beta.1-x86-Setup.exe"><strong>Windows x86</strong>18,96 MB</a>
+              <a href="#cai-dat">Cách chọn bộ cài</a>
+            </div>
+          </div>
+          <a class="guide-link" href="#cai-dat"><svg><use href="#book"/></svg>Hướng dẫn</a>
+        </div>
+        <div class="hint"><svg><use href="#info"/></svg>19,54 MB <span>·</span> Beta chưa ký số <a href="#kiem-tra">Kiểm tra tệp</a></div>
+      </div>
+      <section class="player" aria-label="Trình phát giọng đọc mẫu">
+        <div class="player-head">
+          <span class="tile"><svg><use href="#voice"/></svg></span>
+          <div><h2>Giọng đọc mẫu</h2><span>Tiếng Việt · VAIS1000</span></div>
+          <a class="save" href="desktop/tests/vi.wav" download="VietSoundStudio-mau.wav" aria-label="Tải mẫu WAV" title="Tải mẫu WAV"><svg><use href="#download"/></svg></a>
+        </div>
+        <blockquote>“Xin chào Việt Nam. Đây là giọng đọc tiếng Việt trên máy tính của bạn.”</blockquote>
+        <audio id="sample" preload="metadata" src="desktop/tests/vi.wav" controls></audio>
+        <div id="controls" hidden>
+          <div class="media">
+            <button class="play" aria-label="Phát giọng đọc mẫu"><svg><use href="#play"/></svg></button>
+            <div class="seek">
+              <svg id="wave" viewBox="0 0 400 78" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="ink"><stop stop-color="#2476ff"/><stop offset="1" stop-color="#609dff"/></linearGradient>
+                  <clipPath id="played"><rect width="0" height="78"/></clipPath>
+                </defs>
+                <g id="signal" fill="url(#ink)"></g><use href="#signal" clip-path="url(#played)" class="played"/>
+              </svg>
+              <span class="needle"></span>
+              <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Vị trí phát">
+            </div>
+          </div>
+          <div class="time-row">
+            <div><time id="time">0:00</time><span>/</span><time id="duration">0:03</time></div>
+            <label class="speed"><select id="speed" aria-label="Tốc độ nghe mẫu"><option value="0.75">0,75×</option><option selected value="1">1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option></select><svg><use href="#down"/></svg></label>
+            <button id="mute" aria-label="Tắt âm thanh" aria-pressed="false"><svg><use href="#speaker"/></svg></button>
+          </div>
+        </div>
+        <p id="audio-status" role="status"></p>
+      </section>
+    </div>
+  </section>
+  <section class="features" aria-label="Tính năng">
+    <div class="wrap trio">
+      <article><span class="tile"><svg><use href="#shield"/></svg></span><div><h2>Riêng tư trên máy</h2><p>Văn bản được xử lý cục bộ, không gửi lên máy chủ.</p></div></article>
+      <article><span class="tile"><svg><use href="#chip"/></svg></span><div><h2>Gọn nhẹ trên CPU</h2><p>Mô hình INT8 chỉ 16,75 MB, có sẵn trong bộ cài.</p></div></article>
+      <article><span class="tile"><svg><use href="#file"/></svg></span><div><h2>Xuất tệp WAV</h2><p>Âm thanh mono 16 bit, 22.050 Hz. Đọc đến 6.000 ký tự mỗi lần.</p></div></article>
+    </div>
+  </section>
+  <section class="instructions pad" id="cai-dat">
+    <div class="wrap">
+      <div class="kicker">Cài đặt</div>
+      <h2 class="title">Bắt đầu với VietSoundStudio</h2>
+      <div class="columns">
+        <ol class="steps">
+          <li><h3>Kiểm tra máy tính</h3><p>Mở <strong>Cài đặt → Hệ thống → Giới thiệu</strong> trên Windows. Xem mục <strong>Loại hệ thống</strong>. Chọn x64 cho máy 64 bit, x86 cho máy 32 bit.</p></li>
+          <li><h3>Tải và kiểm tra bộ cài</h3><p>Tải một tệp EXE phù hợp. Dùng mục <a href="#kiem-tra">Kiểm tra tệp</a> bên dưới để đối chiếu SHA-256 trước khi mở.</p></li>
+          <li><h3>Cài và mở ứng dụng</h3><p>Mở tệp EXE, đọc giấy phép và làm theo hướng dẫn. Khi cài xong, mở <strong>Start</strong> và tìm <strong>VietSoundStudio</strong>.</p></li>
+        </ol>
+        <aside class="downloads">
+          <h3>Bộ cài Windows</h3>
+          <p>Windows 10/11 · .NET Framework 4.8 trở lên</p>
+          <a href="https://github.com/xulytiengviet/VietSoundStudio/releases/download/vss-0.1.0-beta.1/VSS-0.1.0-beta.1-x64-Setup.exe"><svg><use href="#win"/></svg><strong>Windows x64</strong><span>19,54 MB</span><svg><use href="#download"/></svg></a>
+          <a href="https://github.com/xulytiengviet/VietSoundStudio/releases/download/vss-0.1.0-beta.1/VSS-0.1.0-beta.1-x86-Setup.exe"><svg><use href="#win"/></svg><strong>Windows x86</strong><span>18,96 MB</span><svg><use href="#download"/></svg></a>
+          <p class="fine">Đã thử x86 qua WOW64 trên Windows Server 2022. Chưa xác nhận trên Windows 32 bit thực.</p>
+          <p class="notice"><strong>Beta chưa ký số.</strong> Nếu Chrome hoặc Windows cảnh báo, hãy dừng cài đặt và giữ nguyên các tính năng bảo vệ.</p>
+        </aside>
+      </div>
+      <details class="check" id="kiem-tra">
+        <summary><svg><use href="#shield"/></svg>Kiểm tra tệp cài đặt bằng SHA-256<svg><use href="#down"/></svg></summary>
+        <div>
+          <p>Chọn tệp EXE đã tải. Trình duyệt đối chiếu mã băm ngay trên thiết bị của bạn. Trang này không tải tệp lên mạng hoặc chạy tệp.</p>
+          <label class="pick">Chọn tệp EXE<input id="file-input" type="file" accept=".exe"></label>
+          <output id="result" aria-live="polite"></output>
+          <p>Mã khớp cho biết tệp giống bản phát hành. Đây không phải chứng nhận an toàn. Kiểm tra thêm <a href="https://github.com/xulytiengviet/VietSoundStudio/releases/download/vss-0.1.0-beta.1/SHA256SUMS.txt">SHA256SUMS.txt</a> và báo cáo ClamAV cho <a href="https://github.com/xulytiengviet/VietSoundStudio/releases/download/vss-0.1.0-beta.1/scan-x64.txt">x64</a> hoặc <a href="https://github.com/xulytiengviet/VietSoundStudio/releases/download/vss-0.1.0-beta.1/scan-x86.txt">x86</a>.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+  <section class="pad usage" id="cach-dung">
+    <div class="wrap">
+      <div class="kicker">Cách dùng</div>
+      <h2 class="title">Từ văn bản đến tệp WAV</h2>
+      <div class="how">
+        <div><span>01</span><h3>Soạn nội dung</h3><p>Nhập hoặc dán tối đa 6.000 ký tự. Viết ngày tháng, số tiền và từ viết tắt thành lời để giọng đọc rõ hơn.</p></div>
+        <div><span>02</span><h3>Chỉnh tốc độ và nghe thử</h3><p>Chọn tốc độ từ 0,65× đến 1,50×. Nhấn <strong>Nghe thử</strong> để nghe tối đa 240 ký tự đầu. Nếu ô trống, ứng dụng đọc câu mẫu.</p></div>
+        <div><span>03</span><h3>Xuất và tìm bản ghi</h3><p>Nhấn <strong>Xuất WAV</strong>. Chọn bản ghi trong <strong>Lịch sử WAV</strong> để nghe lại hoặc nhấn <strong>Mở thư mục</strong> để lấy tệp trong Nhạc → VietSoundStudio.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="pad faq" id="hoi-dap">
+    <div class="wrap faq-grid">
+      <div><div class="kicker">Hỏi đáp</div><h2 class="title">Câu hỏi thường gặp</h2>
+        <a class="issue" href="https://github.com/xulytiengviet/VietSoundStudio/blob/main/desktop/QA.md">Xem biên bản kiểm thử <svg><use href="#external"/></svg></a>
+      </div>
+      <div>
+        <details><summary>Dùng trên điện thoại hoặc máy Mac được không?</summary><p>Bạn có thể nghe mẫu và đọc hướng dẫn ngay trên trang này. Bộ cài EXE dành cho Windows trên máy Intel hoặc AMD. Chưa có ứng dụng VSS cho Android, iOS hoặc macOS.</p></details>
+        <details><summary>Có cần mạng khi tạo giọng đọc không?</summary><p>Không. Sau khi tải bộ cài và đáp ứng yêu cầu .NET Framework, bạn có thể cài và tạo giọng đọc ngoại tuyến. Ứng dụng đã có sẵn mô hình và thư viện cần thiết.</p></details>
+        <details><summary>Có thể đổi hoặc nhân bản giọng không?</summary><p>Beta 1 có một giọng tiếng Việt VAIS1000 và cho phép điều chỉnh tốc độ. Chưa hỗ trợ nhân bản giọng, tiếng Anh hay chọn vùng miền.</p></details>
+        <details><summary>Nếu Windows hoặc Chrome cảnh báo thì sao?</summary><p>Hãy dừng lại và không tắt tính năng bảo vệ. Bản Beta chưa có chữ ký Authenticode. ClamAV không phát hiện mã độc trong lần quét bản phát hành. Kết quả này chưa xác nhận Defender, SmartScreen hoặc Safe Browsing đã chấp thuận tệp. Bạn có thể xem thêm <a href="#kiem-tra">hướng dẫn kiểm tra tệp</a>.</p></details>
+        <details><summary>Làm sao để hủy hoặc gỡ ứng dụng?</summary><p>Nhấn <strong>Dừng</strong> để ngắt phát hoặc hủy tạo giọng sau đoạn hiện tại. Để gỡ, vào Cài đặt → Ứng dụng trên Windows, tìm VietSoundStudio và chọn <strong>Gỡ cài đặt</strong>. Các tệp WAV đã xuất vẫn được giữ lại.</p></details>
+        <details><summary>Giấy phép MIT áp dụng cho phần nào?</summary><p>Long Ngo phát hành <a href="https://github.com/xulytiengviet/VietSoundStudio/blob/main/desktop/LICENSE">mã mới của ứng dụng</a> và <a href="https://github.com/xulytiengviet/VietSoundStudio/blob/main/site/LICENSE">trang giới thiệu</a> theo giấy phép MIT. Mô hình, thư viện, <a href="site/fonts/OFL.txt">phông Be Vietnam Pro</a> và <a href="https://github.com/xulytiengviet/VietSoundStudio/blob/main/LICENSE">phần mềm gốc</a> có điều khoản riêng.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap foot">
+  <a href="#tong-quan" class="brand"><img src="site/vss.svg" width="32" height="32" alt=""><span>VietSound<span>Studio</span></span></a>
+  <span>© 2026 Long Ngo</span>
+  <a href="https://github.com/xulytiengviet/VietSoundStudio/blob/main/desktop/LICENSE">Giấy phép MIT</a>
+  <a href="https://github.com/xulytiengviet/VietSoundStudio/releases/tag/vss-0.1.0-beta.1">Bản phát hành</a>
+  <a href="https://github.com/xulytiengviet/VietSoundStudio">GitHub</a>
+</div></footer>
+</body>
+</html>
